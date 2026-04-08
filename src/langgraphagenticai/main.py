@@ -1,6 +1,9 @@
 import streamlit as st
 from src.langgraphagenticai.ui.streamlitui.loadui import LoadStreamlitUI
 from src.langgraphagenticai.LLMS.groqllm import GroqLLM
+from src.langgraphagenticai.LLMS.googlellm import GoogleLLM
+from src.langgraphagenticai.LLMS.openaillm import OpenAILLM
+from src.langgraphagenticai.LLMS.huggingfacellm import HuggingFaceLLM
 from src.langgraphagenticai.graph.graph_builder import GraphBuilder
 from src.langgraphagenticai.ui.streamlitui.display_result import DisplayResultStreamlit
 
@@ -26,7 +29,19 @@ def load_langgraph_agenticai_app():
     if user_message:
         try:
             ## Configure The LLM's
-            obj_llm_config=GroqLLM(user_contols_input=user_input)
+            selected_llm = user_input.get("selected_llm")
+            if selected_llm == "Groq":
+                obj_llm_config=GroqLLM(user_controls_input=user_input)
+            elif selected_llm == "Google":
+                obj_llm_config=GoogleLLM(user_controls_input=user_input)
+            elif selected_llm == "OpenAI":
+                obj_llm_config=OpenAILLM(user_controls_input=user_input)
+            elif selected_llm == "Hugging Face":
+                obj_llm_config=HuggingFaceLLM(user_controls_input=user_input)
+            else:
+                st.error("Error: Unsupported LLM selected")
+                return
+            
             model=obj_llm_config.get_llm_model()
 
             if not model:

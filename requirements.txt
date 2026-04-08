@@ -3,6 +3,8 @@ langgraph
 langchain-community
 langchain-core
 langchain_groq
+langchain_google_genai
+langchain-huggingface
 langchain_openai
 streamlit
 tavily-python

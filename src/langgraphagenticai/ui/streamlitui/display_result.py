@@ -22,4 +22,15 @@ class DisplayResultStreamlit:
                         with st.chat_message("user"):
                             st.write(user_message)
                         with st.chat_message("assistant"):
-                            st.write(value["messages"].content)
+                            content = value["messages"].content
+                            try:
+                                if isinstance(content, list):
+                                    data = content
+                                else:
+                                    data = json.loads(content)
+                                if isinstance(data, list) and len(data) > 0 and 'text' in data[0]:
+                                    st.write(data[0]['text'])
+                                else:
+                                    st.write(str(content))
+                            except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+                                st.write(str(content))
